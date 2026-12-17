@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.TestBenchColor;
 @TeleOp
 public class ColorSensorTest extends OpMode {
     TestBenchColor bench = new TestBenchColor();
+    TestBenchColor.DetectedColor DetectedColor;
     @Override
     public void init() {
         bench.init(hardwareMap);
@@ -15,6 +16,7 @@ public class ColorSensorTest extends OpMode {
 
     @Override
     public void loop() {
-        bench.getDetectedColor(telemetry);
+        DetectedColor = bench.getDetectedColor(telemetry);
+        telemetry.addData("Color Detected", DetectedColor);
     }
 }

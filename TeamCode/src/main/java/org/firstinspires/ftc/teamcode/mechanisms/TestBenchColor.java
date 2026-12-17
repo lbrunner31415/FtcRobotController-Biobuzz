@@ -17,7 +17,7 @@ public class TestBenchColor {
     }
     public void init(HardwareMap hwMap){
         colorSensor = hwMap.get(NormalizedColorSensor.class, "sensor_color_distance");
-        colorSensor.setGain(10);
+        colorSensor.setGain(22);
     }
     public DetectedColor getDetectedColor(Telemetry telemetry){
         NormalizedRGBA colors = colorSensor.getNormalizedColors();
@@ -29,7 +29,12 @@ public class TestBenchColor {
         telemetry.addData("red", normRed);
         telemetry.addData("green", normGreen);
         telemetry.addData("blue", normBlue);
-
-        return DetectedColor.UNKNOWN;
+        if(normRed>0.3 && normGreen<0.4 && normBlue <0.3){
+            return DetectedColor.RED;
+        }else if (normRed>0.4 && normGreen>0.5 && normBlue<0.35){
+            return  DetectedColor.YELLOW;
+        } else if (normRed<0.3 && normGreen<0.3 && normBlue>0.3) {
+            return DetectedColor.BLUE;
+        } else {return DetectedColor.UNKNOWN;}
     }
 }
